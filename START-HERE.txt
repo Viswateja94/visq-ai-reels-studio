@@ -1,0 +1,23 @@
+VISQ 03 • Windows • ముందుగా ఇక్కడ చదవండి
+
+1. ZIP ను చిన్న path లో Extract All చేయండి. ఉదాహరణ C:\VISQ
+2. OPEN.html ను Chrome లేదా Edge లో తెరవండి. ఇది మొదటి పరీక్ష. Python, Blender, GitHub account అవసరం లేదు.
+3. 630 Looks → 503 అని వెతకండి. Wet streets at night చిత్రం, Recipe కనిపిస్తాయి.
+   ఇవి లుక్ ఎంచుకోవడానికి. నంబర్ ఇచ్చిన వెంటనే ఏ వీడియోకైనా ఆ స్టైల్ అంటించవు.
+4. Motion Lab → p5.js Waves → Record 6s WebM. ట్యాబ్ తెరిచే ఉంచండి.
+   Three.js, Babylon.js కోసం WebGL అవసరం. మోడల్ కోసం GLB ఎంచుకోండి. బయట textures లేని GLB వాడండి.
+   Quaternius link Resources లో ఉంది. సరైన అనుమతి ఉన్న మోడల్ ఎంచుకోండి. అవసరమైతే Blenderలో GLB export చేయండి.
+   Lottie కోసం self-contained vector JSON మాత్రమే. బయట చిత్రాలు, expressions సపోర్ట్ చేయవు.
+5. FIRST-STEPS.txt లో Python, FFmpeg ఇన్‌స్టాల్ చేసే విధానం ఉంది. START.bat తెరిచి WebM లేదా మీ వీడియో ఎంచుకోండి.
+   భాష, title, voice, music, output size మార్చి Export MP4 నొక్కండి.
+6. GitHub Desktop లో File → Clone repository → Viswateja94/visq-ai-reels-studio → Clone.
+   Repository → Show in Explorer. README.md పక్కనే ఈ ZIP లోని files, folders కాపీ చేయండి.
+   OPEN.html, START.bat, .claude, packs, assets, web, motion అన్నీ కనిపించాలి.
+   ముందున్న README.md, .gitignore అలాగే ఉంచండి. మీ సొంత వీడియోలు, పాస్‌వర్డ్లు, .venv upload చేయొద్దు.
+   Changes జాబితా చూడండి. Summary లో Add VISQ Studio 03 వ్రాయండి. Commit to main → Push origin.
+   ఫైళ్లు వేల సంఖ్యలో ఉన్నాయి కాబట్టి browser లో ఒక్కొక్కటిగా upload చేయొద్దు.
+
+Claude Code ఉంటే project folder లో terminal తెరిచి claude అని టైప్ చేయండి. తరువాత ఉదాహరణగా
+/visq-reel Look 503. నా media/night.mp4 కోసం 1080x1920 తెలుగు title plan ఇవ్వు. రంగులు, వెలుతురు కోసం recipe చదువు. కొత్తగా 3D render అవసరమైతే విడిగా వివరించు.
+
+ఇతర టూల్స్ కోసం MODULES.md చదవండి. నమూనా వీడియో కోసం కొత్తగా ఖర్చు చేయాల్సిన అవసరం లేదు.

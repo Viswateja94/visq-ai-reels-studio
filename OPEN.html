@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VISQ • Film library</title>
+<link rel=stylesheet href="web/loading.min.css"><link rel=stylesheet href="web/spinkit/spinkit.min.css">
+<style>
+*{box-sizing:border-box}body{background:#0e1116;color:#f4eee3;font:16px system-ui;margin:0 auto;padding:3vw;max-width:1580px}
+header,nav,form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #393e45;padding-bottom:20px}
+strong{letter-spacing:6px;font-size:23px}small,a,label{color:#e7bd78}a{text-decoration:none}h1{font:clamp(34px,5vw,70px) Georgia;margin:36px 0 12px}button,input,select{border:1px solid #434751;border-radius:7px;background:#191f28;color:white;padding:12px;font:inherit}button{cursor:pointer}button:hover,button.active{background:#f2cf95;color:#21160f}input{flex:1;min-width:180px}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:20px;margin:22px 0}article{background:#181e26;border-radius:10px;overflow:hidden}article img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}article div{padding:15px}p{color:#bac6cd;line-height:1.5}h3{margin:7px 0 9px}summary{cursor:pointer;color:#eac587}#lab{margin-top:20px}iframe{width:100%;height:78vh;border:0}footer{display:flex;gap:15px;flex-wrap:wrap;margin:18px 0}.sk-plane{--sk-size:14px;--sk-color:#dfb66b;display:inline-block;margin-right:12px}#count{color:#b6bcc6}button:focus-visible{outline:2px solid white}
+</style>
+<header><strong><i class="sk-plane"></i>VISQ</strong><nav><button class=active>630 Looks</button><button>141 Guides</button><button>Motion Lab</button><button>Resources</button></nav></header>
+<section id=library><h1>Find a visual style</h1><p id=note>Choose a look for your brief. Open its recipe to study the lighting, camera and movement.</p>
+<form onsubmit="return false"><input id=q type=search placeholder="Search 503, temple, gold, rain…"><select id=cat></select><span id=count></span></form>
+<main></main><button id=more>Show more</button></section><section id=lab hidden></section>
+<footer><a href="START-HERE.txt">తెలుగు గైడ్</a><a href="SOURCES.txt">Credits & versions</a><a href="https://cpp-3d-styles.petergostev.chatgpt.site/">Watch films online ↗</a></footer>
+<script src="web/index.js"></script><script>
+const $=s=>document.querySelector(s), grid=$('main'), search=$('#q'), cat=$('#cat'), buttons=[...document.querySelectorAll('nav button')];
+const links=[
+['Blender','https://www.blender.org/download/'],['Blender source','https://github.com/blender/blender'],['Animation manual','https://docs.blender.org/manual/en/latest/animation/'],['Three.js examples','https://threejs.org/examples/'],['Babylon Playground','https://playground.babylonjs.com/'],['Quaternius • models','https://quaternius.com/'],['Nature pack','https://quaternius.com/packs/ultimatenature.html'],['Motion Canvas','https://github.com/motion-canvas/motion-canvas'],['Motion Canvas examples','https://github.com/motion-canvas/examples'],['Manim','https://github.com/ManimCommunity/manim'],['FFmpeg','https://ffmpeg.org/'],['Drawn by Code','https://github.com/illodev/drawn-by-code'],['C++ styles','https://github.com/petergpt/cpp-3d-styles'],['Blender skills A','https://github.com/arjun988/blender-skills'],['Blender skills B','https://github.com/EL4CTEO/blender-skills'],['Animation skills','https://github.com/artemnovitckii/claude-animation-skills']];
+let tab=0,limit=24;
+function node(parent,tag,str){let el=document.createElement(tag);el.textContent=str;parent.append(el);return el}
+function show(){
+grid.replaceChildren();let key=search.value.trim().toLowerCase().replace(/^#/,'');
+let list=tab===0?looks:tab===1?guides:links;
+let result=list.filter(r=>(!cat.value||(tab===0?r[2]:r[0].split('/')[1])===cat.value)&&(!tab&&/^\d+$/.test(key)?r[0]===+key:r.join(' ').toLowerCase().includes(key)));
+$('#count').textContent=result.length+' matches';$('#more').hidden=limit>=result.length;
+for(let r of result.slice(0,limit)){
+let tile=node(grid,'article','');if(!tab){let img=node(tile,'img','');img.loading='lazy';img.alt=r[1];img.src='packs/petergpt/skills/code-to-video-cpp/library/stills/'+r[0]+'.webp'}
+let box=node(tile,'div','');
+if(!tab){node(box,'small','#'+r[0]+'   /   '+r[2]);node(box,'h3',r[1]);let detail=node(box,'details','');node(detail,'summary','Recipe');node(detail,'p',r[3]);node(detail,'a','Open JSON').href='packs/petergpt/skills/code-to-video-cpp/library/recipes/'+r[0]+'.json'}
+else if(tab===1){node(box,'small',r[0].split('/')[1]);node(box,'h3',r[1]);node(box,'a','Read guide').href=r[0]}
+else node(box,'a',r[0]+' ↗').href=r[1];
+}}
+function change(n){tab=n;limit=24;buttons.forEach((b,i)=>b.classList.toggle('active',i===n));$('#library').hidden=n===2;$('#lab').hidden=n!==2;$('#lab').replaceChildren();if(n===2){node($('#lab'),'iframe','').src='web/lab.html';return}
+$('h1').textContent=['Find a visual style','Browse production guides','','Tools & examples'][n];$('#note').textContent=['Choose a look for your brief. Recipes are references, not automatic filters.','Guides are reference documents. Some require external tools and companion files.','','These links open online. Check individual asset licenses before use.'][n];search.value='';cat.replaceChildren();cat.hidden=n===3;cat.add(new Option('All groups',''));if(n!==3)for(let group of [...new Set(n===0?looks.map(r=>r[2]):guides.map(r=>r[0].split('/')[1]))].sort())cat.add(new Option(group,group));show()}
+buttons.forEach((b,i)=>b.onclick=()=>change(i));search.oninput=cat.onchange=()=>{limit=24;show()};$('#more').onclick=()=>{limit+=36;show()};change(0)
+</script></html>

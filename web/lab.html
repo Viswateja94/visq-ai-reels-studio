@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><link rel="stylesheet" href="loading.min.css"><style>
+body{margin:0;color:#fff;background:#0e1116;font:15px system-ui}canvas,svg{display:block;max-width:100%;max-height:56vh;margin:auto;object-fit:contain}select,button,input{background:#222d38;color:white;border:1px solid #465369;border-radius:6px;padding:10px;margin:4px}button{cursor:pointer;color:#f6c379}#stage{margin:12px auto;max-width:960px;overflow:hidden}#msg{color:#d0b586}
+</style>
+<select id=mode><option>Three.js • Orbit</option><option>Babylon.js • Crystal</option><option>p5.js • Waves</option><option>Drawn by Code • Pelagic</option><option>GLB model • Three.js</option><option>Lottie • JSON</option></select>
+<input id=file hidden type=file><button id=rec>Record 6s WebM</button><span class="ld ld-bounce" aria-hidden="true">◆</span> <span id=msg></span>
+<div id=stage></div><script src="three.js"></script><script src="babylonjs/babylon.js"></script><script src="p5/p5.min.js"></script><script src="../packs/drawn/whale.js"></script><script src="lottie-web/lottie_light_canvas.min.js"></script>
+<script>
+const pick=document.getElementById('mode'),stage=document.getElementById('stage'),msg=document.getElementById('msg'),file=document.getElementById('file'),rec=document.getElementById('rec');
+let mode=Number(location.search.slice(1))||0;pick.selectedIndex=mode;pick.onchange=()=>location.search='?'+pick.selectedIndex;
+window.onerror=m=>msg.innerText=m;window.onunhandledrejection=e=>msg.innerText=e.reason;
+const canvas=document.createElement('canvas');canvas.width=960;canvas.height=540;
+if(mode!==2&&mode!==5)stage.append(canvas);
+if(mode>3){file.hidden=false;file.accept=mode===4?'.glb':'.json';msg.innerText='Select a trusted, self-contained file.'}
+if(mode===0||mode===4){
+let T=THREE,scene=new T.Scene(),cam=new T.PerspectiveCamera(42,16/9,.01,100),render=new T.WebGLRenderer({canvas,antialias:true});cam.position.z=5;scene.background=new T.Color(0x091524);
+scene.add(new T.HemisphereLight(0xffede0,0x445599,1.5));
+for(let [col,x,y] of [[0xffc27c,3,4],[0x6befff,-4,-1]]){let light=new T.DirectionalLight(col,4);light.position.set(x,y,2);scene.add(light)}
+let group=new T.Group();scene.add(group);let mixer;
+if(!mode){group.add(new T.Mesh(new T.TorusKnotGeometry(.92,.245,320,28,2,3),new T.MeshStandardMaterial({color:0xe39948,metalness:.52,roughness:.26})));
+for(let i=0;i<5;i++){let ring=new T.Mesh(new T.TorusGeometry(1.61+i*.075,.005,8,220),new T.MeshBasicMaterial({color:0x7fb6b6}));ring.rotation.x=i*.31;group.add(ring)}}
+else file.onchange=async()=>{let gltf=await new T.GLTFLoader().parseAsync(await file.files[0].arrayBuffer(),'');let obj=gltf.scene,box=new T.Box3().setFromObject(obj);obj.position.sub(box.getCenter(new T.Vector3()));group.clear();group.add(obj);group.scale.setScalar(3/box.getSize(new T.Vector3()).length());mixer=new T.AnimationMixer(obj);if(gltf.animations.length)mixer.clipAction(gltf.animations[0]).play();msg.innerText='Model loaded'};
+let clock=new T.Clock();render.setAnimationLoop(t=>{group.rotation.y=t*.00065;mixer?.update(clock.getDelta());render.render(scene,cam)})}
+if(mode===1){const B=BABYLON,e=new B.Engine(canvas,true),s=new B.Scene(e);s.clearColor=new B.Color4(.03,.055,.105,1);let c=new B.ArcRotateCamera('camera',0,1.2,6,B.Vector3.Zero(),s),light=new B.HemisphericLight('sky',new B.Vector3(0,1,1),s);let m=B.MeshBuilder.CreateIcoSphere('gem',{radius:1.35,subdivisions:2,flat:true},s),mat=new B.StandardMaterial('aqua',s);mat.diffuseColor=new B.Color3(.15,.82,.81);m.material=mat;e.runRenderLoop(()=>{m.rotation.y=performance.now()/1000;s.render()})}
+if(mode===2)new p5(p=>{p.setup=()=>{p.createCanvas(960,540).parent(stage);p.pixelDensity(1)};p.draw=()=>{p.background(8,17,28);p.noFill();for(let i=0;i<60;i++){p.stroke(246-i*2,150+i,86+i*2);p.beginShape();for(let x=0;x<970;x+=4)p.vertex(x,180+3*i+90*Math.sin(x*.009+p.millis()*.001+i*.06)*Math.sin(x*.003));p.endShape()}}});
+if(mode===3){canvas.width=1000;canvas.height=720;const draw=pelagic(canvas);requestAnimationFrame(function frame(t){draw(t/1000);requestAnimationFrame(frame)})}
+if(mode===5){let anim;file.onchange=async()=>{let data=JSON.parse(await file.files[0].text());if(data.assets?.some(a=>a.p||a.u))throw Error('Use vector-only JSON');anim?.destroy();anim=lottie.loadAnimation({container:stage,renderer:'canvas',loop:true,autoplay:true,animationData:data});msg.innerText='Playing'};stage.style.height='52vh'}
+rec.onclick=()=>{let target=stage.querySelector('canvas');if(!target||!target.width)return;let stream=target.captureStream(30),writer=new MediaRecorder(stream,{mimeType:'video/webm'}),data=[];writer.ondataavailable=e=>data.push(e.data);writer.onstop=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(data,{type:'video/webm'}));a.download='VISQ-motion.webm';a.click();stream.getTracks().forEach(t=>t.stop());rec.disabled=false;msg.innerText='Open the WebM in START.bat to export MP4.'};rec.disabled=true;msg.innerText='Recording…';writer.start();setTimeout(()=>writer.stop(),6000)}
+</script>

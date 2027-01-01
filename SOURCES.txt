@@ -1,0 +1,12 @@
+https://github.com/arjun988/blender-skills/tree/7867ac6d76b274f6b7fce65d53d996e4aed3ef2c
+https://github.com/EL4CTEO/blender-skills/tree/b41afe28b202d88502666979493aaf093e3fccef
+https://github.com/artemnovitckii/claude-animation-skills/tree/e225238a715e5533c0c8f1579eb159a2b849760a
+https://github.com/petergpt/cpp-3d-styles/tree/21d98c164488e72c8a36d21b4824247d39ea9118
+https://github.com/illodev/drawn-by-code • site/whale.js + engine guide only
+https://www.npmjs.com/package/three/v/0.180.0
+https://www.npmjs.com/package/babylonjs/v/8.30.0
+https://www.npmjs.com/package/spinkit/v/2.0.1
+https://www.npmjs.com/package/lottie-web/v/5.13.0
+https://www.npmjs.com/package/p5/v/1.11.10
+https://github.com/loadingio/loading.css
+Three.js browser bundle includes GLTFLoader. p5.js is an unmodified replaceable library under LGPL 2.1. Corresponding source https://github.com/processing/p5.js/tree/v1.11.10
