@@ -7,9 +7,9 @@ winget install --id Gyan.FFmpeg -e
    Terminal మూసి మళ్ళీ తెరవండి. py -3 --version, ffmpeg -version, ffprobe -version చూడండి.
    winget లేకపోతే python.org/downloads/windows, ffmpeg.org/download.html నుంచి తీసుకోండి. FFmpeg bin ను PATH లో చేర్చండి.
 3. START.bat తెరవండి. మొదటిసారి ఇంటర్నెట్ ద్వారా Pillow, fonttools install అవుతాయి.
-4. Video → Browse లో కనీసం 4 సెకన్ల మీ సొంత క్లిప్ ఎంచుకోండి.
-   Voice లో మీ రికార్డింగ్ ఇవ్వండి. కొత్త voice ఇస్తే పాత వీడియో ఆడియో పోతుంది.
-   పాత ఆడియో కావాలంటే Voice ఖాళీగా వదిలి Keep video sound ఎంచుకోండి.
+4. Video → Browse లో ఇప్పటికే ఉన్న మీ క్లిప్ ఎంచుకోండి.
+   Voice లో మీ అసలు recording ఇవ్వండి. అది ప్రధాన audio అవుతుంది.
+   పాత audio కూడా కావాలంటే Keep video sound ఎంచుకోండి.
    BGM మార్చడానికి Browse, వద్దంటే ఆ పెట్టె ఖాళీ చేయండి. Voice ఉంటే -17 dB తో మొదలుపెట్టండి.
    పాట చిన్నదైతే తిరిగి మొదలవుతుంది. 16 సెకన్ల instrumental sample, whoosh, impact ఉన్నాయి.
 5. Output ఎంచుకోండి లేదా 1440x1080 లాగా టైప్ చేయండి. రెండు కొలతలూ సరి సంఖ్యలు 360–4096 మధ్య ఉండాలి.
@@ -20,20 +20,32 @@ winget install --id Gyan.FFmpeg -e
    రెండో ఉదాహరణకు కనీసం 8 సెకన్ల క్లిప్ కావాలి. top, middle, bottom వాడండి.
    ఉపశీర్షిక వద్దంటే చివరి | ఉంచి తర్వాత ఖాళీ వదలండి. Titles వద్దంటే అన్నీ తుడిచేయండి.
    ఒక్కో భాగానికి ఒకే లిపి వాడండి. Telugu dropdown పెద్ద శీర్షిక కోసం. చిన్న అక్షరాలు Ramabhadra.
-   హిందీ, తెలుగు, ఒడియా, మలయాళం ఇలా ఒక్కో భాషలో సరైన text, voice మార్చి మళ్ళీ export చేయండి.
-   స్వయంచాలక అనువాదం, కొత్త స్వరం, lip-sync ఇక్కడ లేవు.
+   హిందీ, తెలుగు, ఒడియా, మలయాళం ఇలా ఒక్కో భాషలో సరైన script, మీ recording మార్చి export చేయండి.
+   స్వయంచాలక అనువాదం లేదు. ఈ desktop editor ఉన్న footage పై titles వేస్తుంది.
 7. EXPORT MP4 → output folder. MP4, 30fps, AAC 48kHz. Preview చూసి timing, music సరిచూడండి.
+
+కొత్త script ఆధారిత 2.5D production కోసం scene చిత్రాలను
+`media/production-assets/scenes/scene-001/` లో పెట్టండి. `background.png`
+తప్పనిసరి; పారదర్శక `midground.png`, `foreground.png` ఐచ్ఛికం. Script‌లోని
+ప్రతి వాక్యానికి ఒక scene folder ఇవ్వండి. పూర్తి ఉదాహరణ README.md లో ఉంది.
+
+```powershell
+python visq_produce.py produce --script media/story.txt --voice media/original.wav --assets media/production-assets --language te --resolution 1080x1920 --mode 2.5d --captions keywords --output output/story.mp4
+```
+
+మీ SRTలో ఖచ్చితమైన caption సమయాలు ఉంటే దాన్ని ఇవ్వండి. సాధారణ script timing
+పదాల సంఖ్య ఆధారంగా అంచనా మాత్రమే. Voice, footage, references‌ను upload చేయవద్దు.
 
 GitHub కి code పెట్టడం
 desktop.github.com నుంచి GitHub Desktop install చేసి Viswateja94 తో sign in చేయండి.
 File → Clone repository → Viswateja94/visq-ai-reels-studio → Clone.
 Repository → Show in Explorer. ఆ folder లో README.md పక్కనే extract చేసిన files, folders copy చేయండి.
 .claude folder ఉండాలి. ZIP, .venv, media files, output videos, passwords పెట్టకండి.
-GitHub Desktop → Changes చూడండి. Summary లో Add VISQ Studio 03 → Commit to main → Push origin.
+GitHub Desktop → Changes చూడండి. Feature branchలో commit చేయండి. Main‌కు నేరుగా push/merge చేయవద్దు.
 ఇది code save చేయడానికి. Video మీ PC లో render అవుతుంది.
 
 Claude Code (ఐచ్ఛికం)
 Claude Code install, account access ఉంటే project folder లో PowerShell తెరిచి claude అని టైప్ చేయండి.
 తర్వాత /visq-reel తో పాటు భాష, video path, voice path, ratio, title times, music brief ఇవ్వండి.
 ఉదాహరణ
-/visq-reel media/myclip.mp4 తో 1080x1920 తెలుగు Reel చేయి. Ramabhadra వాడు. 1 నుంచి 3 సెకన్లలో పై భాగంలో ‘విజయం’ చూపించు. నా voice.wav వాడు. BGM -18 dB.
+/visq-reel media/myclip.mp4 తో 1080x1920 తెలుగు Reel చేయి. Ramabhadra వాడు. 1 నుంచి 3 సెకన్లలో పై భాగంలో ‘విజయం’ చూపించు. నా అసలు voice.wav వాడు. BGM -18 dB.

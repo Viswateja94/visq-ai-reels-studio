@@ -1,4 +1,5 @@
 @echo off
 cd /d "%~dp0"
-.venv\Scripts\python.exe voices.py world
+echo Automatic voice generation and voice-model downloads are disabled.
+echo Use original human-recorded WAV files in OPEN.bat.
 pause

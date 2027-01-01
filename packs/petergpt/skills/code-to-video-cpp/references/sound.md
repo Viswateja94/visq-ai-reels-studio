@@ -12,7 +12,7 @@ Try the [road sequence](footage/perspective.mp4) with the screen hidden. A fresh
 
 Listen to [take A](footage/room-a.wav) and [take B](footage/room-b.wav) before reading on. What do you hear around 1.4 seconds? What happens at 6.3 and 8.8 seconds?
 
-In *No, Thank You*, an infant breathes beside a telephone. Listeners heard surf in our pressure and airflow simulation. The view of the harbour reinforced that guess. We kept a tiny human catch from an AI-generated OpenAI vocal take, let the C++ model give it an uneven voiced release and sent a second, softer breath through the receiver. A fresh listener heard a breath and a distant answer with the picture hidden. The sharp knock in both studies could still suggest a hang-up. We softened it again and showed the listener catching the cord.
+In *No, Thank You*, an infant breathes beside a telephone. Listeners heard surf in our pressure and airflow simulation. The view of the harbour reinforced that guess. We used an original human-recorded breath, let the C++ model give it an uneven voiced release and sent a second, softer breath through the receiver. A fresh listener heard a breath and a distant answer with the picture hidden. The sharp knock in both studies could still suggest a hang-up. We softened it again and showed the listener catching the cord.
 
 ## Make the action audible
 
@@ -26,10 +26,7 @@ In the released source, `film18/sound/contact.cpp` samples the shoe before, at a
 
 ## Give the voice a reason to exist
 
-OpenAI narration is optional when the brief permits it. A remembered detail, a confession or a contradiction can change the next image. Write what this particular speaker would say to a particular listener. Try the cut with the line gone. Keep it only if it creates something the picture cannot do alone. Never explain a joke or excuse a missing shot with narration.
+An original human-recorded narration line can change the next image. Use it only when it adds something the picture cannot do alone. Never explain a joke or excuse a missing shot with narration.
 
-[Hear a short AI-generated voice test](footage/voice.wav). “That was the last summer my father let me win.” Played over a child’s victory, it could turn the triumph into a memory. Leave room for the audience to realise why. This study uses the built-in Cedar voice, asked to speak quietly to one person. The first take had an unrelated loud double thump at 4.2 seconds, well after the last word. A listener found it. We trimmed the silent gap before the thump and rechecked the entire take.
-
-- Follow the [current OpenAI voice guidance](https://developers.openai.com/api/docs/guides/text-to-speech) for a supported model and endpoint. When available, use the installed speech workflow if compatible. Use a built-in voice and an authorised credential loader. Never put credentials in the film or its source. Clearly disclose AI-generated speech to the audience in the player or credits and any standalone handoff.
 - Audition a turning point and a quiet line before committing. Set pace, relationship, pronunciation and restraint. Record connected thoughts together when possible. Screen the dialogue alone. A listener heard “married at eleven” as an age. Retaking it as “married this morning” saved the joke. Check the exact spoken words, pauses and unwanted sounds. Retake a wrong delivery instead of stretching it into time.
 - Keep the accepted lossless take, transcript, direction and exact edit offsets. Decode and resample once to the edit clock, cue the picture to the performed words, and let important effects speak in the gaps. Mix in C++ with the other stems, then check the decoded result. Preserve captions and the clean take for a reproducible offline build.

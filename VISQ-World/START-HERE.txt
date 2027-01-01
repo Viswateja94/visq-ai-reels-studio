@@ -2,8 +2,8 @@ VISQ WORLD   /   Windows 64-bit
 1. కొత్త folder లో Extract All చేయండి. ఉదా D:\VISQ-World. పాత ఫైళ్ళను మార్చకండి.
 2. LIBRARY.html తెరవండి. Local GLBలో 731 included files. All typesలో presets, flags, icons, maps, online models కూడా వెతకవచ్చు. Geometry folderలో .glb files ఉన్నాయి. Blender > File > Import > glTF 2.0. ZIPలో ఇచ్చిన ఫైల్స్ జాబితా స్థిరంగా ఉంటుంది. తరువాత download చేసినవి Geometryలో చూడండి.
 3. DOWNLOAD.bat తెరిచి కావాల్సిన pack పేరు (ఉదా kenney-food-kit), లేదా ఒక keyword, లేదా ALL టైప్ చేసి Enter. Size చూసి YES ఇవ్వండి. ALL అంటే 9,988 GLB files వరకు, మొత్తం 10.60 GB. 12 GB ఖాళీ ఉంచండి. Run once at a time. Rerun to retry failed downloads listed in missing.txt. Downloads check file size, GLB header and Git blob ID. Pack labels are searchable substrings. Remote access can change. HDRI, texture and Poly Haven online page links are separate.
-4. Characters కోసం SETUP.bat ఒకసారి. Python 3.12 with Tkinter, FFmpeg, Blender and curl అవసరం. Internet కావాలి. కొత్తగా voices కోసం INDIA.bat లేదా WORLD.bat optional. పాత VISQ-Shared లో models folder ఉంటే కొత్త folderకి కాపీ చేస్తే models మళ్లీ దిగవు. .venv కాపీ చేయొద్దు.
-5. OPEN.bat లో actor, motion, language, voice, expression ఎంచుకోండి. అదే భాషలో text వ్రాసి Add line నొక్కండి. ఇంకో పాత్రకి మరో line. Build new project నొక్కండి. WAV సొంత recording కూడా వాడవచ్చు. ఒక్కో sceneకి 1–10 పాత్రలు. projects కింద speech.blend పక్కనే dialogue.wav ఉంచండి. Blenderలో Material Preview వాడండి. Dialogue generation does not translate, retarget outside models, assemble props into sets or render a final film.
+4. Character animation కోసం Blender, FFmpeg, Rhubarb Lip Sync మరియు Python 3.12 with Tkinter అవసరం. SETUP.bat ఇవి PATH లో ఉన్నాయో చూస్తుంది. ఈ tool voice generation చేయదు.
+5. OPEN.bat లో actor, motion, expression ఎంచుకుని మీ స్వంతంగా రికార్డ్ చేసిన WAV line జోడించండి. ఒక్కో sceneకి 1–10 పాత్రలు. projects కింద timeline, lip-sync cues, Blender scene తయారవుతాయి. Blenderలో Material Preview వాడండి. ఇది ఆటోమేటిక్‌గా పూర్తి సినిమాను render చేయదు.
 6. Ensemble.blend has four examples. Select the character mesh > Object Data Properties > Shape Keys. Start with low slider values and do not stack conflicting controls. 34 MPFB expression units, seven combinations and eight sound poses. No tongue or dental rig, eye tracking, calibrated facial capture or phoneme guarantee. The 53-bone game body has nine actions, including in-place gait variations. UAL1 and UAL2 in Geometry offer separate motion clips and root-motion variants. Retarget these to the desired rig before use. Hair lock and scarf are experimental pinned strips, optional. Check fit, clipping and bake manually.
 7. Scenery.blend > File > Append > Collection from another file to add individual assets. Schematic low-poly village hut, school, temple pavilion, kitchen, road, sun and planets. Move objects after appending as source layout spaces them apart. No celestial textures or scale data.
 
@@ -13,10 +13,7 @@ Map layers are generalized Natural Earth 50m admin regions and 110m seas, ocean 
 Credits
 MakeHuman Community MPFB core geometry and game_engine rig / weights CC0, modified for these starter meshes. https://static.makehumancommunity.org/about/license.html
 https://github.com/makehumancommunity/mpfb2/tree/master/src/mpfb/data
-Piper https://github.com/OHF-Voice/piper1-gpl
-Catalog https://huggingface.co/rhasspy/piper-voices/blob/main/voices.json
 Rhubarb https://github.com/DanielSWolf/rhubarb-lip-sync
-Downloaded voices have separate terms. Review Voice terms and models/*.txt before monetizing, including restrictions on datasets. Hindi Pratham lists a noncommercial dataset, Malayalam Meera refers to a separate dataset URL. Do not assume that all voices are cleared for commercial use. Telugu Padmavathi and Venkatesh models trained by PravalX using AI4Bharat IndicVoices-R, dataset CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ . Retain relevant credits. No model weights bundled.
 GLB catalog and conversions from Papyszoo CC0 Public Domain Models. See catalog.json for commit and individual hashes. Source describes packs as CC0. Authors include Quaternius, Kenney, Kay Lousberg, Poly Haven and The Base Mesh. Check individual origins before commercial release.
 https://github.com/Papyszoo/CC0-Public-Domain-Models
 https://polyhaven.com/     https://quaternius.com/     https://kenney.nl/

@@ -1,5 +1,4 @@
-import voices
-import os,sys,json,wave,subprocess,shutil,re
+import os,sys,json,wave,subprocess,shutil
 from pathlib import Path
 from datetime import datetime
 root=Path(__file__).resolve().parent
@@ -19,12 +18,13 @@ def main():
         mix.setparams((1,2,48000,0,'NONE','NONE'))
         for i,row in enumerate(rows,1):
             raw=out/f'{i}.wav'
-            if 'wav' in row: raw=job.parent/Path(row['wav'])
-            else:
-                voice=row['voice']
-                if not re.fullmatch(r'[A-Za-z0-9_-]+',voice): raise ValueError(voice)
-                voices.ensure(voice)
-                run(sys.executable,'-m','piper','-m',Path('models')/(voice+'.onnx'),'-f',raw,'-s',str(int(row.get('speaker',0))),'--',row['text'])
+            if 'wav' not in row:
+                raise ValueError('Each line must use an original human-recorded WAV file.')
+            raw=Path(row['wav'])
+            if not raw.is_absolute():
+                raw=job.parent/raw
+            if not raw.is_file():
+                raise FileNotFoundError(f'Original voice recording not found: {raw}')
             track=out/f'{i}-clean.wav'
             run('ffmpeg','-loglevel','error','-i',raw,'-ac','1','-ar','48000','-c:a','pcm_s16le',track)
             cues=out/f'{i}.json'
