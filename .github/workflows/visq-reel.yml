@@ -2,21 +2,24 @@ name: VISQ Reel
 on:
   workflow_dispatch:
     inputs:
-      story:
-        description: 'Separate scenes with | and put English keywords before :: Telugu narration'
-        required: true
-        default: 'trees winter landscape bridge :: ఆ రాత్రి వంతెన దాటాను. | trees forest :: అడవిలో ఎవరో నన్ను పిలిచారు.'
       mode:
-        description: 'Render or inventory all ZIPs'
+        description: 'Render with an original local recording, or inventory asset packs'
         type: choice
         options: [render, inventory]
-      voice:
-        type: choice
-        options: [te_IN-venkatesh-medium, te_IN-padmavathi-medium, silent]
+        default: inventory
+      story:
+        description: 'Separate scenes with | and put English keywords before :: narration'
+        required: true
+        default: 'trees winter landscape bridge :: ఆ రాత్రి వంతెన దాటాను. | trees forest :: అడవిలో ఎవరో నన్ను పిలిచారు.'
+      voice_file:
+        description: 'Original human-recorded audio path on the local runner; never upload it'
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
-  reel:
+  inventory:
+    if: inputs.mode == 'inventory'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -26,18 +29,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg
-          python -m pip install Pillow piper-tts==1.9.3
+      - run: python -m pip install Pillow
       - run: python visq_reel.py
         env:
-          STORY: ${{ inputs.story }}
-          MODE: ${{ inputs.mode }}
-          VOICE: ${{ inputs.voice }}
+          MODE: inventory
       - uses: actions/upload-artifact@v4
         with:
-          name: VISQ-output
-          path: visq-out/
+          name: VISQ-inventory
+          path: visq-out/inventory.json
           retention-days: 3
           if-no-files-found: error
+  render:
+    if: inputs.mode == 'render'
+    runs-on: [self-hosted, visq-local-production]
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - run: python visq_reel.py
+        env:
+          MODE: render
+          STORY: ${{ inputs.story }}
+          VOICE_FILE: ${{ inputs.voice_file }}

@@ -1,4 +1,4 @@
-import os,re,json,zipfile,hashlib,subprocess,wave,io,math
+import os,re,json,zipfile,hashlib,subprocess,io,shutil
 from pathlib import Path
 from collections import Counter
 from PIL import Image,ImageOps,ImageFilter,ImageFont,ImageDraw,features
@@ -27,7 +27,9 @@ if os.getenv('MODE')=='inventory':
             entries=[i.filename for i in z.infolist() if not i.is_dir()]
             index[name]=dict(formats=dict(Counter(Path(p).suffix.lower() for p in entries)),files=entries)
     (out/'inventory.json').write_text(json.dumps(index,ensure_ascii=False,indent=2))
-    quit()
+    raise SystemExit(0)
+if os.getenv('MODE')!='render':
+    raise ValueError('Choose MODE=inventory or MODE=render.')
 aliases={'చెట్ట':'trees','అడవి':'forests','గ్రామ':'village','ఊరు':'village','పల్లె':'village','గుడి':'temples','ఆలయ':'temples','పక్ష':'birds','పువ్వ':'flowers','పూల':'flowers','దేవుడ':'god','అమ్మ':'female','తల్లి':'female','బాల':'childrens','పిల్ల':'childrens','భోజన':'food','అన్నం':'food','ఇల్లు':'houses','నగర':'city','రోడ్డు':'road','రైలు':'trains','పోలీస':'police','జంతు':'animals','వంట':'kitchen'}
 def words(s):
     return {w.rstrip('s') for w in re.findall('[a-z]{3,}',s.lower())}
@@ -42,18 +44,20 @@ def scene(line):
     return p,keys,s
 scenes=[scene(x) for x in os.environ['STORY'].split('|') if x.strip()]
 if not 1<=len(scenes)<=12: raise ValueError('Use 1 to 12 scenes')
-voice=os.environ.get('VOICE','silent')
-if voice!='silent':
-    d=json.load(open('VISQ-World/voices.json',encoding='utf-8-sig'))[voice]
-    Path('models').mkdir(exist_ok=True)
-    for key,m in d['files'].items():
-        if key.endswith('MODEL_CARD'): continue
-        f=Path('models')/Path(key).name
-        if not f.exists(): fetch('https://huggingface.co/rhasspy/piper-voices/resolve/main/'+key,f)
-        if hashlib.md5(f.read_bytes()).hexdigest()!=m['md5_digest']: raise ValueError(key)
+voice=Path(os.environ.get('VOICE_FILE','')).expanduser()
+if not voice.is_file(): raise FileNotFoundError('Set VOICE_FILE to an original recording on this local runner.')
+voice=voice.resolve()
+if not shutil.which('ffmpeg') or not shutil.which('ffprobe'): raise RuntimeError('Install FFmpeg and ffprobe.')
+duration=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',str(voice)]))
+if duration<=0: raise ValueError('Original voice recording has no usable duration.')
+frame_count=round(duration*30)
+weights=[max(1,len(re.findall(r'[^\W_]+',caption,re.UNICODE))) for _,_,caption in scenes]
+if len(scenes)>frame_count: raise ValueError('There are more scenes than available voice-over frames.')
 if not features.check('raqm'): raise RuntimeError('Telugu shaping requires RAQM')
 used=set()
 log=[]
+weighted=0
+start_frame=0
 for n,(p,keys,s) in enumerate(scenes):
     with archive(p) as z:
         def rank(i):
@@ -90,16 +94,24 @@ for n,(p,keys,s) in enumerate(scenes):
     for j,x in enumerate(lines):
         draw.text((540,1510+j*115),x,font=font,anchor='mm',fill='white',stroke_width=2,stroke_fill='#132035')
     frame.save('frame.png')
-    if voice=='silent':
-        audio=['-f','lavfi','-i','anullsrc=r=48000:cl=mono']
-        duration=4
-    else:
-        run('piper','-m','models/'+voice+'.onnx','-f','speech.wav',input=(s+'\n').encode())
-        with wave.open('speech.wav') as w: duration=w.getnframes()/w.getframerate()+.4
-        audio=['-i','speech.wav']
-    run('ffmpeg','-loglevel','error','-y','-loop','1','-framerate','30','-i','frame.png',*audio,
-        '-vf',f'fade=in:d=0.18,fade=out:st={duration-.2}:d=0.2','-af','apad','-t',str(duration),
-        '-c:v','libx264','-preset','veryfast','-pix_fmt','yuv420p','-ar','48000','-c:a','aac',f'part{n}.mp4')
+    weighted+=weights[n]
+    end_frame=frame_count if n==len(scenes)-1 else round(frame_count*weighted/sum(weights))
+    scene_frames=end_frame-start_frame
+    if scene_frames<1: raise ValueError('Scene timing is shorter than one video frame.')
+    motion=n%4
+    horizontal=(-1 if motion in (0,2) else 1)*0.025
+    vertical=(-1 if motion<2 else 1)*0.02
+    zoom=f"1+0.06*on/{scene_frames}"
+    x=f"iw/2-iw/zoom/2+{horizontal}*iw*on/{scene_frames}"
+    y=f"ih/2-ih/zoom/2+{vertical}*ih*on/{scene_frames}"
+    run('ffmpeg','-loglevel','error','-y','-loop','1','-framerate','30','-i','frame.png',
+        '-vf',f"zoompan=z='{zoom}':x='{x}':y='{y}':d=1:s=1080x1920:fps=30,eq=contrast=1.06:saturation=1.08,format=yuv420p",
+        '-frames:v',str(scene_frames),'-an','-c:v','libx264','-preset','veryfast',
+        '-pix_fmt','yuv420p',f'part{n}.mp4')
+    start_frame=end_frame
 Path('parts.txt').write_text(''.join(f'file part{n}.mp4\n' for n in range(len(log))))
-run('ffmpeg','-loglevel','error','-y','-f','concat','-i','parts.txt','-vf','fps=30','-c:v','libx264','-preset','veryfast','-c:a','aac','-ar','48000','-movflags','+faststart',out/'VISQ.mp4')
+run('ffmpeg','-loglevel','error','-y','-f','concat','-safe','0','-i','parts.txt',
+    '-i',str(voice),'-map','0:v:0','-map','1:a:0','-t',str(frame_count/30),
+    '-r','30','-c:v','libx264','-preset','veryfast','-pix_fmt','yuv420p',
+    '-c:a','aac','-ar','48000','-movflags','+faststart',out/'VISQ.mp4')
 (out/'selection.json').write_text(json.dumps(log,ensure_ascii=False,indent=2))

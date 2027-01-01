@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "index_is_local_only": true,
+    "never_download_assets_automatically": true,
+    "never_render_unselected_assets": true,
+    "human_recorded_voice_only": true
+  },
+  "formats": {
+    "image": [".png", ".jpg", ".jpeg", ".webp"],
+    "video": [".mp4", ".mov", ".mkv", ".webm"],
+    "audio": [".wav", ".mp3", ".m4a", ".aac"],
+    "model": [".glb", ".gltf", ".fbx", ".obj", ".blend"],
+    "vector": [".svg"]
+  },
+  "categories": {
+    "characters": [
+      "human", "adult", "elderly", "child", "baby", "farmer", "teacher",
+      "doctor", "engineer", "worker", "student", "police", "king", "queen",
+      "warrior", "priest", "saint", "sadhu", "devotee", "public-figure"
+    ],
+    "animation": [
+      "walk", "run", "sit", "stand", "sleep", "jump", "talk", "listen",
+      "handshake", "hug", "help", "cook", "eat", "dance", "pray", "meditate",
+      "smile", "laugh", "sad", "cry", "anger", "fear", "surprise", "blink",
+      "head-turn", "animal-motion"
+    ],
+    "architecture": [
+      "village", "city", "house", "hut", "apartment", "school", "college",
+      "hospital", "shop", "office", "market", "station", "airport", "factory",
+      "fort", "palace", "temple", "ashram", "monument", "interior", "kitchen",
+      "bedroom", "living-room"
+    ],
+    "nature": [
+      "tree", "plant", "grass", "flower", "garden", "forest", "hill",
+      "mountain", "desert", "river", "lake", "ocean", "waterfall", "beach",
+      "field", "road", "bridge", "rock", "cloud", "sky", "sunrise", "sunset",
+      "night", "rain", "fire", "fog", "smoke", "water", "season"
+    ],
+    "creatures": [
+      "domestic-animal", "wild-animal", "farm-animal", "bird", "snake",
+      "reptile", "amphibian", "fish", "marine-animal", "insect", "butterfly",
+      "prehistoric-animal"
+    ],
+    "food-agriculture": [
+      "indian-food", "meal", "street-food", "prasadam", "vegetable", "fruit",
+      "rice", "grain", "spice", "sweet", "snack", "milk", "farm-tool",
+      "cooking-tool", "agriculture"
+    ],
+    "transportation": [
+      "bicycle", "motorcycle", "scooter", "car", "truck", "bus", "tractor",
+      "train", "metro", "aircraft", "helicopter", "boat", "ship", "submarine",
+      "rocket", "satellite", "bullock-cart", "horse-carriage", "military-vehicle"
+    ],
+    "culture": [
+      "hindu-deity", "ramayana", "mahabharata", "bhagavad-gita", "veda",
+      "puja", "shankh", "temple-bell", "deepam", "sacred-flower",
+      "traditional-jewellery", "traditional-clothing", "historical"
+    ],
+    "geography-space": [
+      "world-map", "country-map", "state-map", "district-map", "city-map",
+      "country-boundary", "flag", "ocean-map", "river-map", "terrain",
+      "globe", "solar-system", "planet", "moon", "sun", "star", "galaxy",
+      "black-hole", "spacecraft"
+    ],
+    "engineering": [
+      "mechanical", "electrical", "engine", "motor", "transformer", "generator",
+      "turbine", "gear", "bearing", "pump", "bridge", "railway", "solar-panel",
+      "wind-turbine", "crane", "excavator", "electronics", "computer",
+      "mobile-phone", "cutaway", "exploded-view", "technical-diagram"
+    ],
+    "clothing": [
+      "saree", "dhoti", "kurta", "pancha", "lungi", "uniform", "royal-clothing",
+      "religious-clothing", "jewellery", "footwear", "watch", "bag", "spectacles",
+      "crown", "hairstyle", "beard", "moustache"
+    ],
+    "audio-music": [
+      "indian-cinematic", "devotional", "emotional", "village", "historical",
+      "mythological", "suspense", "horror", "thriller", "mystery",
+      "inspirational", "patriotic", "flute", "veena", "sitar", "tabla",
+      "mridangam", "santoor", "tanpura", "nadaswaram", "shehnai", "dhol",
+      "temple-bell", "shankh"
+    ],
+    "sound-effects": [
+      "whoosh", "reverse-whoosh", "fast-whoosh", "bass-impact", "heartbeat",
+      "riser", "hit", "footsteps", "door", "wind", "rain", "thunder", "lightning",
+      "fire", "water", "birds", "village-ambience", "city-ambience",
+      "forest-ambience", "crowd", "vehicle", "railway", "aircraft", "mechanical"
+    ],
+    "visual-effects": [
+      "sunrise-light", "sunset-light", "daylight", "night-light", "moonlight",
+      "candlelight", "temple-light", "aura", "god-rays", "volumetric-light",
+      "shadow", "ambient-occlusion", "fog", "rain", "smoke", "dust", "sparks",
+      "particles", "film-grain", "motion-blur", "depth-of-field", "color-grade"
+    ]
+  },
+  "scene_layout": {
+    "root": "scenes",
+    "directory_pattern": "scene-001",
+    "background": "background.png",
+    "midground": "midground.png",
+    "foreground": "foreground.png",
+    "single_image_pattern": "scene-001.png",
+    "foreground_requires_alpha": true
+  },
+  "license_manifest": {
+    "filename": "asset_manifest.json",
+    "asset_fields": ["path", "license", "source", "attribution", "category", "character_id"]
+  }
+}
