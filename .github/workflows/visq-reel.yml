@@ -1,0 +1,43 @@
+name: VISQ Reel
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: 'Separate scenes with | and put English keywords before :: Telugu narration'
+        required: true
+        default: 'trees winter landscape bridge :: ఆ రాత్రి వంతెన దాటాను. | trees forest :: అడవిలో ఎవరో నన్ను పిలిచారు.'
+      mode:
+        description: 'Render or inventory all ZIPs'
+        type: choice
+        options: [render, inventory]
+      voice:
+        type: choice
+        options: [te_IN-venkatesh-medium, te_IN-padmavathi-medium, silent]
+permissions:
+  contents: read
+jobs:
+  reel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install Pillow piper-tts==1.9.3
+      - run: python visq_reel.py
+        env:
+          STORY: ${{ inputs.story }}
+          MODE: ${{ inputs.mode }}
+          VOICE: ${{ inputs.voice }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VISQ-output
+          path: visq-out/
+          retention-days: 3
+          if-no-files-found: error

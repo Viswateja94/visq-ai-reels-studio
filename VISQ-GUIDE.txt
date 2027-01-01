@@ -1,0 +1,30 @@
+VISQ • GitHub Actions
+ఈ ZIP ని D:\VISQ-FINAL\visq-ai-reels-studio లోకి నేరుగా Extract చెయ్యి.
+visq_reel.py పక్కనే assets మరియు VISQ-World ఉండాలి.
+PowerShell commands, one line at a time
+
+Set-Location 'D:\VISQ-FINAL\visq-ai-reels-studio'
+git add -- .github/workflows/visq-reel.yml visq_reel.py VISQ-GUIDE.txt
+git commit -m "Add VISQ release inventory and Telugu slideshow workflow"
+git push origin main
+
+On GitHub open Actions > VISQ Reel > Run workflow on main.
+Use render for MP4 and selection.json. Use inventory to download every pack
+on the runner and list its filenames and extensions in inventory.json.
+Open the completed run and download VISQ-output under Artifacts.
+Public repository. Use only material suitable for public sharing.
+Do not put private scripts, keys or credentials in inputs.
+Keep the default story for a first run or write up to 12 short scenes
+using a vertical bar between scenes. Example
+
+trees winter landscape bridge :: ఆ రాత్రి వంతెన దాటాను. | trees forest :: అడవిలో ఎవరో నన్ను పిలిచారు.
+
+Use English words from pack names before :: for more reliable selection.
+A few Telugu keywords are recognized without hints. One pack per scene.
+Matching uses filenames, not computer vision. Check credits and rights
+for selected files and voice models before reuse. The release is separate
+from the repo folders. Keep tag assets-v1.0 available. This version reads
+JPG, PNG and WebP. Other formats are indexed only. It does not open nested
+archives. Telugu Piper voices or silent captions. No rigging, 3D or lip sync.
+If workflow permission is denied, authorize workflow edits via GitHub or
+upload the files through the web editor. Do not share credentials.
