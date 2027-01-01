@@ -1,0 +1,6 @@
+*.glb binary
+*.blend binary
+*.fbx binary
+*.target.gz binary
+*.exr binary
+*.bat text eol=crlf
